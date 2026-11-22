@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaspar Alegría – Урок 2 – Frases</title>
+<style>
+  :root{--bg:#fdf8f0;--card:#fff;--ink:#2b2b3a;--muted:#6b6b7b;--accent:#c0392b;--accent2:#2e7d5b;--soft:#f3e9d9;--line:#e6dccb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:19px;line-height:1.55}
+  .wrap{max-width:780px;margin:0 auto;padding:20px 16px 80px}
+  h1{font-size:1.7rem;margin:.2em 0}
+  h2{font-size:1.35rem;margin:0 0 .4em;display:flex;align-items:center;flex-wrap:wrap}
+  .sub{color:var(--muted);margin-top:0}
+  .step{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+  .n{display:inline-block;background:var(--accent2);color:#fff;border-radius:50%;width:34px;height:34px;text-align:center;line-height:34px;font-weight:700;margin-right:10px}
+  .plan{background:var(--soft);border-radius:14px;padding:14px 18px;margin:14px 0}
+  .plan ol{margin:6px 0 0 18px;padding:0}
+  button{font-family:inherit}
+  .btn{background:var(--accent2);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:1rem;cursor:pointer;margin:6px 6px 0 0}
+  .btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .btn:focus-visible,.opt:focus-visible,.flash:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .flash{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center;cursor:pointer;min-height:170px;font-size:1rem;color:var(--ink)}
+  .flash .em{font-size:2.2rem;display:block}
+  .flash .es{font-size:1.3rem;font-weight:700;display:block}
+  .flash .back{display:none;margin-top:6px}
+  .flash.flip .back{display:block}
+  .flash .tap{color:var(--muted);font-size:.8rem;display:block;margin-top:6px}
+  .flash.flip .tap{display:none}
+  .say{background:none;border:0;font-size:1.3rem;cursor:pointer;vertical-align:middle}
+  .pron{color:var(--accent);font-weight:600}
+  .q{font-size:1.4rem;font-weight:600;margin:.3em 0}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+  .opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 18px;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+  .opt.good{background:#dff3e8;border-color:var(--accent2)}
+  .opt.soft{background:#fff4dc;border-color:#e3b04b}
+  .fb{min-height:1.6em;font-weight:600}
+  .muted{color:var(--muted)}
+  .answer{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fffdf8}
+  .tick label{display:block;padding:8px 0;cursor:pointer}
+  .tick input{width:22px;height:22px;vertical-align:middle;margin-right:10px}
+  .video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:10px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .box{background:var(--soft);border-radius:14px;padding:12px 18px;margin:12px 0}
+  .done{text-align:center;font-size:1.2rem}
+  table{border-collapse:collapse;width:100%}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .es-line{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p><a href="index.html" style="color:var(--accent2);font-weight:700;text-decoration:none">← К курсу</a></p>
+
+<h1>🚒 Gaspar Alegría · Урок 2</h1>
+<p class="sub">Frases · Полезные фразы из мультфильма</p>
+
+<div class="plan">
+  <b>План на сегодня (25–30 минут):</b>
+  <ol>
+    <li>Подготовка: вспомним урок 1 и узнаем 8 фраз</li>
+    <li>Смотрим мультфильм (просто смотрим!)</li>
+    <li>Немного практики</li>
+    <li>Смотрим ещё раз и слушаем фразы</li>
+  </ol>
+</div>
+
+<div class="step">
+  <h2><span class="n">1</span> Подготовка</h2>
+
+  <h3>Вспомним урок 1</h3>
+  <div id="quiz2warm"></div>
+
+  <h3 style="margin-top:26px">8 полезных фраз</h3>
+  <p class="muted">Нажми на карточку — увидишь перевод. Нажми 🔊 — услышишь фразу. Не спеши.</p>
+  <div class="grid" id="cards2"></div>
+
+  <div class="box">
+    <b>Две маленькие модели</b><br>
+    <b>Tengo</b> + что-то = <i>у меня есть</i> что-то<br>
+    <b>Tú eres</b> + что-то = <i>ты</i> — что-то<br>
+    Пример: <b>Tú eres la magia.</b> = Ты — волшебство. ✨
+  </div>
+  <div class="box">
+    <b>Интересный факт 😊</b> Пожарного зовут <b>Gaspar Alegría</b>. <b>Alegría</b> по-испански — «радость». Значит, он «Гаспар Радость»!
+  </div>
+</div>
+
+<div class="step">
+  <h2><span class="n">2</span> Смотрим мультфильм</h2>
+  <p><b>Просто смотри и слушай. Никакого теста.</b> Теперь ты знаешь больше, поэтому будет легче. Не страшно, если поймёшь не всё.</p>
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/iRSKlrga3LI?start=4" title="Gaspar Alegría" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <a class="btn alt" style="text-decoration:none;display:inline-block" href="https://www.youtube.com/watch?v=iRSKlrga3LI&t=4s" target="_blank" rel="noopener">Видео не работает? Открыть на YouTube ↗</a>
+</div>
+
+<div class="step">
+  <h2><span class="n">3</span> Практика</h2>
+  <p class="muted">Баллов нет, ошибок нет. Если ответ не подошёл — просто выбери другой.</p>
+
+  <h3>A. Что это значит?</h3>
+  <div id="quiz2a"></div>
+
+  <h3 style="margin-top:26px">B. Закончи фразу</h3>
+  <div id="quiz2b"></div>
+
+  <h3 style="margin-top:26px">C. Собери фразу</h3>
+  <p class="muted">Нажимай на слова по порядку. Нажми на слово в строке — оно вернётся обратно.</p>
+  <div id="build2"></div>
+</div>
+
+<div class="step">
+  <h2><span class="n">4</span> Смотрим ещё раз + история</h2>
+  <p>Посмотри мультфильм ещё раз. Отмечай ✔ фразы, которые услышишь.</p>
+  <div class="tick">
+    <label><input type="checkbox" data-key="l2-feliz"> <b>¡Feliz Navidad para todos!</b></label>
+    <label><input type="checkbox" data-key="l2-algo"> <b>Tengo algo importante…</b></label>
+    <label><input type="checkbox" data-key="l2-elegido"> <b>Fui elegido…</b></label>
+    <label><input type="checkbox" data-key="l2-junto"> <b>Trabajar junto a Papá Noel</b></label>
+    <label><input type="checkbox" data-key="l2-magia"> <b>Tú eres la magia</b></label>
+    <label><input type="checkbox" data-key="l2-hacer"> <b>Hacer magia</b></label>
+    <label><input type="checkbox" data-key="l2-poder"> <b>Todos tenemos el poder</b></label>
+    <label><input type="checkbox" data-key="l2-elegirlo"> <b>Solo tenemos que elegirlo</b></label>
+  </div>
+
+  <h3 style="margin-top:22px">История в 5 простых предложениях</h3>
+  <p class="muted">Прочитай. Нажми 🔊, чтобы послушать. Если нужна помощь — нажми кнопку «Перевод».</p>
+  <table id="story"></table>
+  <button class="btn alt" id="storyBtn">Показать / скрыть перевод</button>
+
+  <p class="done" style="margin-top:22px">🌟 Урок 2 готов! <b>¡Felicidades!</b><br>
+  <span class="muted" style="font-size:.9em">Главная мысль мультфильма: <b>«Tú eres la magia.»</b> — Ты — волшебство. ✨</span></p>
+</div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang='es-ES'; u.rate=0.8;
+    const v = speechSynthesis.getVoices().find(v=>v.lang && v.lang.toLowerCase().startsWith('es'));
+    if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener('click', e=>{
+  const s = e.target.closest('[data-say]');
+  if(s){ e.stopPropagation(); speak(s.dataset.say); }
+});
+
+const phrases = [
+  {em:'🎄', es:'¡Feliz Navidad para todos!', ru:'С Рождеством всех!', pr:'фелИс навидАд пАра тОдос'},
+  {em:'📢', es:'Tengo algo importante.',     ru:'У меня есть кое-что важное.', pr:'тЕнго Алго импортАнте'},
+  {em:'🏅', es:'Fui elegido.',               ru:'Меня выбрали.', pr:'фУи элехИдо'},
+  {em:'🎅', es:'Trabajar junto a Papá Noel', ru:'Работать вместе с Папой Ноэлем (Санта-Клаусом)', pr:'трабахАр хУнто а папА ноЭль'},
+  {em:'🌟', es:'Tú eres la magia.',          ru:'Ты — волшебство.', pr:'ту Эрес ла мАхия'},
+  {em:'🪄', es:'Hacer magia',                ru:'Творить волшебство', pr:'асЕр мАхия'},
+  {em:'💪', es:'Todos tenemos el poder.',    ru:'У всех нас есть сила.', pr:'тОдос тенЕмос эль подЕр'},
+  {em:'☝️', es:'Solo tenemos que elegirlo.', ru:'Нам нужно только выбрать это.', pr:'сОло тенЕмос ке элехИрло'}
+];
+
+function makeCards(id, list){
+  const root=$(id);
+  list.forEach(w=>{
+    const b=document.createElement('div');
+    b.className='flash'; b.tabIndex=0; b.setAttribute('role','button');
+    b.innerHTML=`<span class="em">${w.em}</span>
+      <span class="es">${w.es}</span>
+      <span><button class="say" data-say="${w.es}" title="послушать">🔊</button></span>
+      <span class="tap">нажми, чтобы увидеть перевод</span>
+      <span class="back"><b>${w.ru}</b><br><span class="pron">(${w.pr})</span></span>`;
+    const flip=()=>b.classList.toggle('flip');
+    b.addEventListener('click',flip);
+    b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); }});
+    root.appendChild(b);
+  });
+}
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function makeQuiz(id, items){
+  const root=$(id); let i=0;
+  function render(){
+    if(i>=items.length){
+      root.innerHTML=`<p class="fb" style="color:var(--accent2)">✔ Готово!</p><button class="btn alt" id="${id}-again">Ещё раз</button>`;
+      $(id+'-again').onclick=()=>{ i=0; render(); };
+      return;
+    }
+    const it=items[i];
+    root.innerHTML=`<p class="muted">${i+1} / ${items.length}</p><p class="q">${it.q}</p><div class="opts"></div><p class="fb"></p><div class="nx"></div>`;
+    const opts=root.querySelector('.opts'), fb=root.querySelector('.fb'), nx=root.querySelector('.nx');
+    let solved=false;
+    shuffle(it.options).forEach(o=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(solved) return;
+        if(o===it.answer){
+          solved=true; b.classList.add('good'); fb.textContent='✔ Да!';
+          if(it.say) speak(it.say);
+          const n=document.createElement('button'); n.className='btn';
+          n.textContent=(i+1<items.length)?'Дальше →':'Закончить';
+          n.onclick=()=>{ i++; render(); }; nx.appendChild(n);
+        } else {
+          b.classList.add('soft'); fb.textContent='Почти. Попробуй другой ответ.';
+        }
+      };
+      opts.appendChild(b);
+    });
+  }
+  render();
+}
+
+function makeBuilder(id, items){
+  const root=$(id); let i=0;
+  function render(){
+    if(i>=items.length){
+      root.innerHTML=`<p class="fb" style="color:var(--accent2)">✔ Готово!</p><button class="btn alt" id="${id}-again">Ещё раз</button>`;
+      $(id+'-again').onclick=()=>{ i=0; render(); };
+      return;
+    }
+    const it=items[i];
+    const target=it.es.split(' ');
+    let pool=shuffle(target.map((w,k)=>({w,k}))), line=[];
+    root.innerHTML=`<p class="muted">${i+1} / ${items.length}</p><p class="q">${it.ru}</p>
+      <div class="answer" id="${id}-line"></div><div class="opts" id="${id}-pool"></div>
+      <p class="fb"></p><div class="nx"></div>`;
+    const lineEl=$(id+'-line'), poolEl=$(id+'-pool'), fb=root.querySelector('.fb'), nx=root.querySelector('.nx');
+    function draw(){
+      lineEl.innerHTML=''; poolEl.innerHTML='';
+      line.forEach(o=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=o.w;
+        b.onclick=()=>{ line=line.filter(x=>x!==o); pool.push(o); fb.textContent=''; draw(); }; lineEl.appendChild(b); });
+      pool.forEach(o=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=o.w;
+        b.onclick=()=>{ pool=pool.filter(x=>x!==o); line.push(o); draw(); check(); }; poolEl.appendChild(b); });
+    }
+    function check(){
+      if(pool.length) return;
+      if(line.map(o=>o.w).join(' ')===it.es){
+        fb.textContent='✔ Да!'; speak(it.es);
+        const n=document.createElement('button'); n.className='btn';
+        n.textContent=(i+1<items.length)?'Дальше →':'Закончить';
+        n.onclick=()=>{ i++; render(); }; nx.appendChild(n);
+        poolEl.innerHTML='';
+        lineEl.querySelectorAll('.opt').forEach(b=>{b.classList.add('good'); b.onclick=null;});
+      } else {
+        fb.textContent='Почти. Нажми на слово, чтобы вернуть его, и попробуй снова.';
+      }
+    }
+    draw();
+  }
+  render();
+}
+
+makeQuiz('quiz2warm', [
+  {q:'bomberos', options:['пожарные','дети','ночь'], answer:'пожарные', say:'bomberos'},
+  {q:'Navidad', options:['работать','Рождество','привет'], answer:'Рождество', say:'Navidad'},
+  {q:'magia', options:['все','папа','магия'], answer:'магия', say:'magia'}
+]);
+
+makeCards('cards2', phrases);
+
+makeQuiz('quiz2a', [
+  {q:'Tú eres la magia.', options:['Ты — волшебство.','Привет, папа.','Дети работают.'], answer:'Ты — волшебство.', say:'Tú eres la magia'},
+  {q:'Tengo algo importante.', options:['С Рождеством всех!','У меня есть кое-что важное.','Ночь магии.'], answer:'У меня есть кое-что важное.', say:'Tengo algo importante'},
+  {q:'Fui elegido.', options:['Меня выбрали.','Я работаю.','Все дома.'], answer:'Меня выбрали.', say:'Fui elegido'},
+  {q:'Hacer magia', options:['Творить волшебство','Работать ночью','Сказать привет'], answer:'Творить волшебство', say:'Hacer magia'},
+  {q:'Todos tenemos el poder.', options:['Все работают.','У всех нас есть сила.','Все дети дома.'], answer:'У всех нас есть сила.', say:'Todos tenemos el poder'},
+  {q:'Solo tenemos que elegirlo.', options:['Нам нужно только выбрать это.','Я тебя люблю.','Это важная ночь.'], answer:'Нам нужно только выбрать это.', say:'Solo tenemos que elegirlo'}
+]);
+
+makeQuiz('quiz2b', [
+  {q:'Tú ______ la magia.  <span class="muted">(Ты — волшебство.)</span>', options:['eres','tengo','hola'], answer:'eres', say:'Tú eres la magia'},
+  {q:'______ algo importante.  <span class="muted">(У меня есть кое-что важное.)</span>', options:['Tengo','Eres','Todos'], answer:'Tengo', say:'Tengo algo importante'},
+  {q:'Hacer ______.  <span class="muted">(Творить волшебство.)</span>', options:['magia','noche','niños'], answer:'magia', say:'Hacer magia'},
+  {q:'Fui ______.  <span class="muted">(Меня выбрали.)</span>', options:['elegido','importante','bomberos'], answer:'elegido', say:'Fui elegido'}
+]);
+
+makeBuilder('build2', [
+  {es:'Tú eres la magia', ru:'Ты — волшебство.'},
+  {es:'Tengo algo importante', ru:'У меня есть кое-что важное.'},
+  {es:'Feliz Navidad para todos', ru:'С Рождеством всех!'},
+  {es:'Trabajar junto a Papá Noel', ru:'Работать вместе с Папой Ноэлем.'}
+]);
+
+const story=[
+  ['Es diciembre.','Декабрь.'],
+  ['Gaspar es bombero.','Гаспар — пожарный.'],
+  ['Gaspar trabaja junto a Papá Noel.','Гаспар работает вместе с Папой Ноэлем.'],
+  ['Todos tenemos el poder de hacer magia.','У всех нас есть сила творить волшебство.'],
+  ['¡Feliz Navidad para todos!','С Рождеством всех!']
+];
+const st=$('story');
+story.forEach(([es,ru])=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="es-line">${es} <button class="say" data-say="${es}" title="послушать">🔊</button></td>
+                <td class="ru-cell muted" style="display:none">${ru}</td>`;
+  st.appendChild(tr);
+});
+$('storyBtn').onclick=()=>{ st.querySelectorAll('.ru-cell').forEach(c=>{ c.style.display=(c.style.display==='none')?'':'none'; }); };
+
+document.querySelectorAll('.tick input').forEach(cb=>{
+  try{ if(localStorage.getItem('gaspar-'+cb.dataset.key)==='1') cb.checked=true; }catch(e){}
+  cb.addEventListener('change',()=>{ try{ localStorage.setItem('gaspar-'+cb.dataset.key, cb.checked?'1':'0'); }catch(e){} });
+});
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); }
+</script>
+</body>
+</html>
