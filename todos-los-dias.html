@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Todos los días · Урок 4 — испанский</title>
+<style>
+:root{--ink:#1f2a44;--bg:#f2f0fb;--card:#fff;--vio:#5b4bdb;--mint:#2ec4a6;--sun:#ffd166;--bad:#e5586e;--line:#d9d5f0;--soft:#ece9ff;--mut:#55608a;--ok:#d8f6ee;--no:#fde4e8}
+@media(prefers-color-scheme:dark){:root{--ink:#eef0fa;--bg:#14172b;--card:#1f2340;--line:#363c66;--soft:#2a2f58;--mut:#a9b1d8}}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0)}
+header{padding:22px 16px 4px;text-align:center}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:0;font-weight:900}
+header p{margin:4px 0;color:var(--mut)}
+.bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
+.bar select,.bar button{font:inherit;padding:5px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;max-width:200px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;cursor:pointer}
+nav button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+main{max-width:760px;margin:0 auto;padding:0 16px 150px}
+section{display:none;background:var(--card);border-radius:20px;padding:22px;border:2px solid var(--line)}
+section.on{display:block}
+h2{margin:0 0 6px;font-size:1.6rem}h3{margin:22px 0 8px;font-size:1.2rem;border-top:2px dashed var(--line);padding-top:14px}
+.hint{color:var(--mut);font-size:.95rem}
+.rule{background:var(--soft);border-radius:14px;padding:12px 16px;margin:12px 0}
+.tiles{display:flex;gap:6px;margin:8px 0}.tiles span{flex:1;text-align:center;font-size:1.6rem;border-radius:10px;padding:4px;background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.fc{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:var(--soft);cursor:pointer;font:inherit;color:inherit}
+.fc b{display:block;font-size:1.25rem}.fc span{display:block;color:var(--mut);font-size:.9rem;visibility:hidden}.fc.open span{visibility:visible}
+button.b,.next{font:inherit;font-weight:800;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;margin:6px 6px 0 0;background:var(--sun);color:#1f2a44}
+.next{background:var(--vio);color:#fff}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts button{font:inherit;font-weight:700;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 15px;cursor:pointer}
+.opts button.ok,.chip.ok{background:var(--ok);border-color:var(--mint);color:#1f2a44}.opts button.no{background:var(--no);border-color:var(--bad);color:#1f2a44}
+.fb{min-height:1.6em;font-weight:700;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+input,textarea{font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;width:100%;background:var(--card);color:var(--ink)}
+.line{min-height:54px;padding:12px;background:var(--soft);border-radius:12px;font-weight:900;font-size:1.25rem;margin:8px 0}
+.chip{font:inherit;font-weight:700;border:2px solid var(--vio);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 13px;cursor:pointer;margin:4px 4px 4px 0}.chip:disabled{opacity:.3}
+.bub{margin:8px 0;padding:11px 15px;border-radius:16px;background:var(--soft);max-width:94%}.bub.me{background:var(--ok);color:#1f2a44;margin-left:auto}.bub small{display:block;color:var(--mut)}.bub.me small{color:#3b4a6b}
+.big{font-size:2rem;font-weight:900}.q{font-size:1.6rem;font-weight:900;margin:10px 0}
+#fix{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0));background:var(--card);border:2px solid var(--vio);border-radius:14px;padding:6px 10px;font-size:.82rem;z-index:9;max-width:250px;max-height:60vh;overflow:auto;box-shadow:0 4px 14px #0003}
+#fix table{margin:4px 0;font-size:.82rem}#fix td,#fix th{padding:2px 5px}#fix button{font:inherit;font-weight:800;background:none;border:0;color:var(--vio);cursor:pointer;padding:0}
+#fix.min table{display:none}
+@media(max-width:520px){body{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Todos los días</h1>
+  <p>Урок 4. Каждый день: tener, comer, vivir, глаголы на -ar, время, числа и диалоги.</p>
+  <div class="bar"><button id="snd">🔇 Звук выключен</button><select id="voice" aria-label="Голос"></select><span id="pts" class="big" style="font-size:1.3rem">⭐ 0</span></div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section><h2>1. Tener, comer, vivir</h2>
+ <div class="tiles"><span>🏠</span><span>🍞</span><span>🐱</span><span>🍎</span></div>
+ <div class="grid" id="g1"></div><table id="t1"></table>
+ <div class="rule"><b>comer</b> (-er): -o, -es, -e, -emos, -éis, -en. <b>vivir</b> (-ir): -o, -es, -e, <b>-imos, -ís</b>, -en.<br><b>tener</b> — особый: tengo, <b>tienes, tiene, tienen</b> (e → ie), но <b>tenemos, tenéis</b> — без ie!</div>
+ <h3>Выбери форму</h3><div id="q1"></div>
+ <h3>Напиши по-испански</h3><div id="e1"></div></section>
+
+<section><h2>2. Глаголы на -ar</h2>
+ <div class="tiles"><span>🗣️</span><span>📚</span><span>💃</span><span>🎤</span></div>
+ <div class="grid" id="g2"></div><table id="t2"></table>
+ <div class="rule">Окончания всегда одни: <b>-o, -as, -a, -amos, -áis, -an</b>. Как у trabajar!</div>
+ <h3>Напиши по-испански</h3><div id="e2"></div>
+ <h3>Собери фразу</h3><div id="o2"></div>
+ <h3>Блиц 30 секунд (все глаголы)</h3><div id="b1"></div></section>
+
+<section><h2>3. Mi día · ¿A qué hora?</h2>
+ <div class="tiles"><span>☀️</span><span>🥐</span><span>🍝</span><span>🌙</span><span>🕗</span></div>
+ <div class="grid" id="g3"></div>
+ <div class="rule"><b>¿A qué hora desayunas?</b> → Desayuno a las siete.<br><b>¿A qué hora comes?</b> → Como a las dos.<br><b>¿A qué hora cenas?</b> → Cenamos a las ocho.<br><b>¿Qué comes?</b> → Como pan y fruta.</div>
+ <h3>Выбери ответ</h3><div id="q3"></div>
+ <h3>Напиши по-испански</h3><div id="e3"></div>
+ <h3>Собери фразу</h3><div id="o3"></div></section>
+
+<section><h2>4. Números 0–20</h2>
+ <div class="tiles"><span>1️⃣</span><span>5️⃣</span><span>🔟</span><span>2️⃣0️⃣</span></div>
+ <div class="grid" id="g4"></div>
+ <h3>Слушай и выбирай</h3><div id="l4"></div>
+ <h3>Напиши по-испански</h3><div id="e4"></div></section>
+
+<section><h2>5. Hablamos: диалоги по ролям</h2>
+ <p class="hint">Выбери диалог и роль. Свои реплики скажи вслух, потом нажми «Показать». Потом поменяйтесь ролями.</p>
+ <div id="d4"></div>
+ <h3>Рулетка вопросов</h3><div id="r4"></div></section>
+
+<section><h2>6. Escribo: Mi día</h2>
+ <div class="rule">Напиши связный текст из 6 предложений. Отмечай галочки, когда предложение готово. Числа пиши словами!</div>
+ <textarea id="w" rows="7" placeholder="Soy… Vivo en…"></textarea>
+ <div id="ck"></div><div class="fb" id="wf"></div>
+ <button class="b" id="wsay">🔊 Послушать мой текст</button></section>
+</main>
+<aside id="fix"><button id="fx">📋 Tabla ▾</button><div id="ft"></div></aside>
+
+<script>
+
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:…]/g,"").replace(/\s+/g," ").trim();
+const strip=s=>norm(s).replace(/^(yo|tu|el|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas) /,"");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(t,c,x,f)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(f)e.onclick=f;return e};
+let pts=0;const star=()=>{pts++;$("pts").textContent="⭐ "+pts};
+/* sound: off by default */
+let ON=false,VO=null,VS=[];
+const sc=v=>(/natural/i.test(v.name)?50:0)+(/online/i.test(v.name)?10:0)+(/es-ES/i.test(v.lang)?5:0);
+function lv(){try{VS=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a));const s=$("voice");s.innerHTML="";VS.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;s.appendChild(o)});VO=VS[0]||null}catch(e){}}
+lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+$("voice").onchange=e=>{VO=VS.find(v=>v.name===e.target.value)||VO};
+$("snd").onclick=()=>{ON=!ON;$("snd").textContent=ON?"🔊 Звук включён":"🔇 Звук выключен";if(!ON)try{speechSynthesis.cancel()}catch(e){}};
+function say(t){if(!ON)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VO?VO.lang:"es-ES";if(VO)u.voice=VO;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+
+const PR=["yo","tú","él / ella","nosotros / nosotras","vosotros / vosotras","ellos / ellas"],RUP=["я","ты","он / она","мы","вы","они"];
+const END=["o","as","a","amos","áis","an"];
+const F={ser:["soy","eres","es","somos","sois","son"],vivir:["vivo","vives","vive","vivimos","vivís","viven"],comer:["como","comes","come","comemos","coméis","comen"],tener:["tengo","tienes","tiene","tenemos","tenéis","tienen"]};
+const AR=[["hablar","habl","говорить","хаблар"],["estudiar","estudi","учить, изучать","эстудьяр"],["bailar","bail","танцевать","байлар"],["cantar","cant","петь","кантар"],["trabajar","trabaj","работать","трабахар"],["desayunar","desayun","завтракать","десайунар"],["cenar","cen","ужинать","сенар"]];
+AR.forEach(v=>F[v[0]]=END.map(e=>v[1]+e));
+const VOC=[["¿a qué te dedicas?","чем ты занимаешься?"],["por la mañana","утром"],["por la tarde","днём"],["por la noche","вечером"],["¿a qué hora?","во сколько?"],["a las siete","в семь"],["a las ocho","в восемь"],["a las dos","в два"],["desayunar","завтракать"],["comer","обедать"],["cenar","ужинать"],["hablar","говорить"],["estudiar","учить, изучать"],["bailar","танцевать"],["cantar","петь"],["trabajar","работать"],["el pan","хлеб"],["la fruta","фрукты"],["el queso","сыр"],["el chocolate","шоколад"],["el café","кофе"],["el bocadillo","бутерброд"],["el piso","квартира"],["la casa","дом"],["tengo … años","мне … лет"],["tengo hambre","я голодная"]];
+const T=["Tener·Comer·Vivir","Verbos -ar","Mi día","Números","Hablamos","Escribo"];
+T.forEach((t,i)=>$("nav").appendChild(mk("button","",t,()=>show(i))));
+function show(i){document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));document.querySelectorAll("nav button").forEach((b,k)=>b.classList.toggle("on",k===i));scrollTo(0,0)}
+show(0);
+const tb=(cols)=>"<table><tr><th></th>"+cols.map(c=>"<th>"+c[0]+"<br><small>"+c[1]+"</small></th>").join("")+"</tr>"+PR.map((p,i)=>"<tr><td>"+p.split(" ")[0]+"<br><small>"+RUP[i]+"</small></td>"+cols.map(c=>"<td>"+F[c[0]][i]+"</td>").join("")+"</tr>").join("")+"</table>";
+$("ft").innerHTML=tb([["ser","быть"],["tener","иметь"]])+tb([["trabajar","-ar"],["comer","-er"],["vivir","-ir"]])+"<table><tr><th colspan='2'>Слова</th></tr>"+VOC.map(v=>"<tr><td>"+v[0]+"</td><td><small>"+v[1]+"</small></td></tr>").join("")+"</table>";
+$("fx").onclick=()=>{const f=$("fix");f.classList.toggle("min");$("fx").textContent=f.classList.contains("min")?"📋 Tabla ▸":"📋 Tabla ▾"};
+function cards(id,list){list.forEach(p=>{const d=mk("div","fc");d.tabIndex=0;d.innerHTML="<b></b><span></span>";d.firstChild.textContent=p[0];d.lastChild.textContent=p[1];
+ d.appendChild(mk("button","b","🔊",e=>{e.stopPropagation();say(p[2]||p[0])}));d.onclick=()=>d.classList.toggle("open");d.onkeydown=e=>{if(e.key==="Enter"){d.classList.toggle("open")}};$(id).appendChild(d)})}function typeEx(el,items){let i=0,ok=0;items=sh(items);
+ function draw(){if(i>=items.length){el.innerHTML="";el.appendChild(mk("p","big","🎉 ¡Muy bien! "+ok+" из "+items.length+" без подсказки"));el.appendChild(mk("button","next","Ещё раз",()=>{i=0;ok=0;items=sh(items);draw()}));return}
+  const it=items[i];let lvl=0,err=0;el.innerHTML="";
+  el.appendChild(mk("p","q",it.ru));const inp=document.createElement("input");inp.autocomplete="off";el.appendChild(inp);
+  const fb=mk("div","fb");el.appendChild(fb);const act=mk("div");el.appendChild(act);
+  const done=()=>{act.innerHTML="";act.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}))};
+  act.appendChild(mk("button","next","Проверить",()=>{const v=strip(inp.value);if(!v)return;
+   if(it.es.some(a=>strip(a)===v)){star();if(!err&&!lvl)ok++;fb.textContent="¡Muy bien! 👏 "+it.es[0];say(it.es[0]);
+    if(inp.value.trim().toLowerCase().replace(/[¿?¡!.,]/g,"").replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas) /,"")!==it.es[0].toLowerCase().replace(/[.,]/g,"")&&/[áéíóú]/.test(it.es[0]))fb.textContent+="  (не забудь знак ударения ´)";done()}
+   else{err++;fb.textContent="Почти! "+it.h+" Попробуй ещё раз."}}));
+  act.appendChild(mk("button","b","💡 Подсказка",()=>{lvl++;fb.textContent=lvl===1?"💡 "+it.h:lvl===2?"💡 Начало: "+it.es[0].slice(0,4)+"…":"Ответ: "+it.es[0];if(lvl>=3){say(it.es[0]);done()}}));
+  act.appendChild(mk("button","b","Показать ответ",()=>{fb.textContent="Ответ: "+it.es[0];say(it.es[0]);lvl=3;done()}));
+  inp.onkeydown=e=>{if(e.key==="Enter")act.firstChild.click()};inp.focus()}
+ draw()}function quiz(el,qs){let i=0,sc=0;qs=sh(qs);
+ function draw(){if(i>=qs.length){el.innerHTML="";el.appendChild(mk("p","big","🎉 "+sc+" из "+qs.length));el.appendChild(mk("button","next","Ещё раз",()=>{i=0;sc=0;qs=sh(qs);draw()}));return}
+  const q0=qs[i],ans=q0.o[q0.a],oo=sh(q0.o),q={q:q0.q,o:oo,a:oo.indexOf(ans),e:q0.e};el.innerHTML="";el.appendChild(mk("p","q",q.q));const o=mk("div","opts"),fb=mk("div","fb");el.appendChild(o);el.appendChild(fb);
+  q.o.forEach((t,k)=>o.appendChild(mk("button","",t,()=>{const all=o.querySelectorAll("button");all.forEach(x=>x.disabled=true);
+   if(k===q.a){all[k].className="ok";sc++;star();fb.textContent="¡Muy bien! 👏"}else{all[k].className="no";all[q.a].className="ok";fb.textContent="Почти! "+q.e}
+   say(q.q.replace("___",q.o[q.a]));el.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}))})))}
+ draw()}function orderEx(el,items){let i=0,sc=0;items=sh(items);
+ function draw(){if(i>=items.length){el.innerHTML="";el.appendChild(mk("p","big","🎉 "+sc+" из "+items.length));el.appendChild(mk("button","next","Ещё раз",()=>{i=0;sc=0;items=sh(items);draw()}));return}
+  const it=items[i],got=[];let tries=0;el.innerHTML="";el.appendChild(mk("p","q",it.ru));const line=mk("div","line","…"),ch=mk("div"),fb=mk("div","fb"),act=mk("div");[line,ch,fb,act].forEach(x=>el.appendChild(x));
+  const ren=()=>line.textContent=got.map(g=>g.t).join(" ")||"…";
+  sh(it.es.split(" ").map(t=>({t}))).forEach(w=>{w.b=mk("button","chip",w.t,()=>{w.b.disabled=true;got.push(w);ren()});ch.appendChild(w.b)});
+  act.appendChild(mk("button","b","↩ Назад",()=>{if(got.length){got.pop().b.disabled=false;ren()}}));
+  act.appendChild(mk("button","next","Проверить",()=>{if(norm(got.map(g=>g.t).join(" "))===norm(it.es)){if(!tries)sc++;star();fb.textContent="¡Muy bien! 👏";say(it.es);act.innerHTML="";act.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}))}else{tries++;fb.textContent="Почти! "+it.h}}));
+  act.appendChild(mk("button","b","Показать ответ",()=>{fb.textContent="Ответ: "+it.es;say(it.es)}))}
+ draw()}
+const NUM=[["cero","сэро"],["uno","уно"],["dos","дос"],["tres","трэс"],["cuatro","куатро"],["cinco","синко"],["seis","сэйс"],["siete","сьете"],["ocho","очо"],["nueve","нуэве"],["diez","дьэс"],["once","онсэ"],["doce","досэ"],["trece","трэсэ"],["catorce","каторсэ"],["quince","кинсэ"],["dieciséis","дьесисэйс"],["diecisiete","дьесисьете"],["dieciocho","дьесиочо"],["diecinueve","дьесинуэве"],["veinte","вэйнте"]];
+cards("g1",[["vivir","жить"],["comer","есть, обедать"],["tener","иметь, «есть у…»"],["tengo hambre","я голодная"]]);
+$("t1").innerHTML="<tr><th></th><th>vivir</th><th>comer</th><th>tener</th></tr>"+PR.map((p,i)=>"<tr><td>"+p+"</td><td>"+F.vivir[i]+"</td><td>"+F.comer[i]+"</td><td><b>"+F.tener[i]+"</b></td></tr>").join("");
+quiz($("q1"),[
+ {q:"Ellos ___ fruta.",o:["comen","como","come"],a:0,e:"«Они» → comen."},
+ {q:"Nosotros ___ un perro.",o:["tenemos","tienen","tengo"],a:0,e:"«Мы» от tener → tenemos (без ie!)."},
+ {q:"Tú ___ un hermano.",o:["tienes","tengo","tenéis"],a:0,e:"«Ты» от tener → tienes (e → ie)."},
+ {q:"Vosotros ___ en un piso.",o:["vivís","viven","vivimos"],a:0,e:"«Вы» от vivir → vivís."},
+ {q:"Ellos viven en ___ casa.",o:["una","un","uno"],a:0,e:"casa — женский род: una casa."},
+ {q:"Yo ___ pan.",o:["como","comes","comen"],a:0,e:"«Я» → como."}]);
+typeEx($("e1"),[
+ {ru:"Я живу в квартире.",es:["Vivo en un piso"],h:"vivir, «я» → vivo; piso — мужской род: un."},
+ {ru:"Они живут в доме.",es:["Viven en una casa"],h:"«Они» → viven; casa — женский род: una (не un!)."},
+ {ru:"Мы едим фрукты.",es:["Comemos fruta"],h:"comer, «мы» → comemos."},
+ {ru:"Они едят фрукты.",es:["Comen fruta"],h:"comer, «они» → comen (не como!)."},
+ {ru:"Ты ешь хлеб.",es:["Comes pan"],h:"«Ты» → comes."},
+ {ru:"У меня есть собака.",es:["Tengo un perro"],h:"tener, «я» → tengo."},
+ {ru:"У тебя есть брат?",es:["¿Tienes un hermano?"],h:"tener, «ты» → tienes (e → ie)."},
+ {ru:"У нас есть кот.",es:["Tenemos un gato"],h:"«Мы» → tenemos (без ie)."},
+ {ru:"Вы живёте в Латвии.",es:["Vivís en Letonia"],h:"vivir, «вы» → vivís."},
+ {ru:"Где ты живёшь?",es:["¿Dónde vives?"],h:"vivir, «ты» → vives. Не забудь ударение: Dónde."}]);
+cards("g2",AR.map(v=>[v[0],v[2]+" («"+v[3]+"»)"]));
+$("t2").innerHTML="<tr><th></th>"+AR.slice(0,3).map(v=>"<th>"+v[0]+"</th>").join("")+"</tr>"+PR.map((p,i)=>"<tr><td>"+p.split(" ")[0]+"</td>"+AR.slice(0,3).map(v=>"<td>"+F[v[0]][i]+"</td>").join("")+"</tr>").join("");
+typeEx($("e2"),[
+ {ru:"Мы говорим по-русски.",es:["Hablamos ruso"],h:"hablar, «мы» → -amos."},
+ {ru:"Ты учишь испанский.",es:["Estudias español"],h:"estudiar, «ты» → estudias."},
+ {ru:"Она танцует.",es:["Baila"],h:"bailar, «она» → baila (без -s)."},
+ {ru:"Они поют.",es:["Cantan"],h:"cantar, «они» → cantan."},
+ {ru:"Вы работаете в офисе.",es:["Trabajáis en una oficina"],h:"«Вы» → trabajáis; oficina — una."},
+ {ru:"Я завтракаю.",es:["Desayuno"],h:"desayunar, «я» → desayuno."},
+ {ru:"Мы ужинаем.",es:["Cenamos"],h:"cenar, «мы» → cenamos."},
+ {ru:"Он говорит по-испански.",es:["Habla español"],h:"hablar, «он» → habla."}]);
+orderEx($("o2"),[
+ {ru:"Мы изучаем испанский.",es:"Estudiamos español",h:"estudiar, «мы» → estudiamos."},
+ {ru:"Они танцуют и поют.",es:"Bailan y cantan",h:"«Они» → -an."},
+ {ru:"Ты говоришь по-русски.",es:"Hablas ruso",h:"«Ты» → hablas."},
+ {ru:"Она учит английский.",es:"Ella estudia inglés",h:"«Она» → estudia."},
+ {ru:"Вы говорите по-испански.",es:"Habláis español",h:"«Вы» → habláis."},
+ {ru:"Я работаю в школе.",es:"Trabajo en una escuela",h:"«Я» → trabajo; escuela — una."}]);
+/* blitz */
+(function(){const el=$("b1"),K=Object.keys(F);let t=0,sc=0,iv;
+ function start(){sc=0;t=30;el.innerHTML="";const tm=mk("p","big","⏱ 30"),box=mk("div");el.appendChild(tm);el.appendChild(box);
+  iv=setInterval(()=>{t--;tm.textContent="⏱ "+t+"  ⭐ "+sc;if(t<=0){clearInterval(iv);el.innerHTML="";el.appendChild(mk("p","big","🎉 "+sc+" за 30 секунд!"));el.appendChild(mk("button","next","Ещё раз",start))}},1000);
+  (function nq(){if(t<=0)return;const v=K[Math.floor(Math.random()*K.length)],p=Math.floor(Math.random()*6);
+   const opts=sh([p].concat(sh([0,1,2,3,4,5].filter(x=>x!==p)).slice(0,2)));
+   box.innerHTML="";box.appendChild(mk("p","q",PR[p].split(" ")[0]+" — "+v));const o=mk("div","opts");box.appendChild(o);
+   opts.forEach(k=>o.appendChild(mk("button","",F[v][k],()=>{if(k===p){sc++;star()}nq()})))})()}
+ el.appendChild(mk("button","next","▶ Старт",start))})();
+cards("g3",[["por la mañana","утром"],["por la tarde","днём"],["por la noche","вечером"],["¿A qué hora?","во сколько?"],["a las siete","в семь часов"],["a las ocho","в восемь часов"],["a las dos","в два часа"],["¿Qué comes?","что ты ешь?"],["el queso","сыр"],["el chocolate","шоколад"],["el bocadillo","бутерброд"]]);
+quiz($("q3"),[
+ {q:"07:00 — «Desayuno a las ___».",o:["siete","ocho","dos"],a:0,e:"7 = siete."},
+ {q:"Во сколько ты завтракаешь? «¿A qué ___ desayunas?»",o:["hora","mañana","noche"],a:0,e:"¿A qué hora? — во сколько?"},
+ {q:"Я ужинаю в восемь: «Ceno a las ___».",o:["ocho","dos","siete"],a:0,e:"8 = ocho."},
+ {q:"Днём: «Por la ___ como fruta».",o:["tarde","mañana","hora"],a:0,e:"Днём — por la tarde."},
+ {q:"Утром: «Por la ___ desayuno».",o:["mañana","tarde","noche"],a:0,e:"Утром — por la mañana."},
+ {q:"Мы обедаем в два: «Comemos a las ___».",o:["dos","ocho","siete"],a:0,e:"2 = dos."}]);
+typeEx($("e3"),[
+ {ru:"Спроси: «Во сколько ты завтракаешь?»",es:["¿A qué hora desayunas?"],h:"¿A qué hora + desayunas (ты)?"},
+ {ru:"Я завтракаю в семь.",es:["Desayuno a las siete"],h:"desayuno + a las siete."},
+ {ru:"Спроси: «Во сколько ты обедаешь?»",es:["¿A qué hora comes?"],h:"¿A qué hora + comes?"},
+ {ru:"Я обедаю в два.",es:["Como a las dos"],h:"como + a las dos."},
+ {ru:"Мы ужинаем в восемь.",es:["Cenamos a las ocho"],h:"cenamos + a las ocho."},
+ {ru:"Спроси: «Что ты ешь утром?»",es:["¿Qué comes por la mañana?"],h:"¿Qué comes + por la mañana?"},
+ {ru:"Я ем хлеб и фрукты.",es:["Como pan y fruta"],h:"como + pan y fruta."},
+ {ru:"Днём я ем сыр.",es:["Por la tarde como queso"],h:"por la tarde + como queso."}]);
+orderEx($("o3"),[
+ {ru:"Утром я завтракаю.",es:"Por la mañana desayuno",h:"por la mañana + desayuno."},
+ {ru:"Мы обедаем в два.",es:"Comemos a las dos",h:"«Мы» → comemos; a las dos."},
+ {ru:"Вечером мы ужинаем.",es:"Por la noche cenamos",h:"«Мы» → cenamos."},
+ {ru:"Я живу в квартире.",es:"Vivo en un piso",h:"«Я» → vivo."},
+ {ru:"Они живут в доме.",es:"Ellos viven en una casa",h:"«Они» → viven."},
+ {ru:"Во сколько ты обедаешь?",es:"¿A qué hora comes?",h:"¿A qué hora + comes?"}]);
+cards("g4",NUM.map((n,i)=>[i+" · "+n[0],"«"+n[1]+"»",n[0]]));
+/* listening numbers */
+(function(){const el=$("l4");let i=0,sc=0,qs=sh(NUM.map((n,k)=>k)).slice(0,8);
+ function draw(){el.innerHTML="";if(i>=qs.length){el.appendChild(mk("p","big","🎉 "+sc+" из "+qs.length));el.appendChild(mk("button","next","Ещё раз",()=>{i=0;sc=0;qs=sh(NUM.map((n,k)=>k)).slice(0,8);draw()}));return}
+  const n=qs[i],o=sh([n].concat(sh(NUM.map((x,k)=>k).filter(k=>k!==n)).slice(0,2)));
+  const hear=()=>{ON=true;$("snd").textContent="🔊 Звук включён";say(NUM[n][0])};
+  el.appendChild(mk("button","next","🔊 Послушать",hear));const ob=mk("div","opts"),fb=mk("div","fb");el.appendChild(ob);el.appendChild(fb);
+  o.forEach(k=>ob.appendChild(mk("button","",String(k),()=>{const all=ob.querySelectorAll("button");all.forEach(x=>x.disabled=true);const r=all[o.indexOf(n)];
+   if(k===n){r.className="ok";sc++;star();fb.textContent="¡Muy bien! 👏"}else{all[o.indexOf(k)].className="no";r.className="ok";fb.textContent="Почти! Это "+n+" — "+NUM[n][0]+"."}
+   el.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}))})))}
+ draw()})();
+typeEx($("e4"),[3,7,9,12,15,17,19,20].map(n=>({ru:"Напиши словами: "+n,es:[NUM[n][0]],h:"Загляни в таблицу чисел выше: «"+NUM[n][1]+"»."})).concat([
+ {ru:"Пабло двенадцать лет.",es:["Pablo tiene doce años"],h:"tener: «он» → tiene; doce = 12."},
+ {ru:"У нас два брата.",es:["Tenemos dos hermanos"],h:"tenemos + dos hermanos."}]));
+const DL=[["0. ¿A qué te dedicas?",[["A","Hola. ¿A qué te dedicas?","Привет. Чем ты занимаешься?"],["B","Soy médica. Trabajo en un hospital. ¿Y tú?","Я врач. Работаю в больнице. А ты?"],["A","Soy profesor. Trabajo en una escuela.","Я учитель. Работаю в школе."],["B","¿Y Pablo y Lucía? ¿A qué se dedican?","А Пабло и Лусия? Чем они занимаются?"],["A","Son ingenieros. Trabajan en una fábrica.","Они инженеры. Работают на фабрике."],["B","¡Qué interesante!","Как интересно!"]]],["1. ¿Dónde vives?",[
+["A","¿Dónde vives?","Где ты живёшь?"],["B","Vivo en un piso. ¿Y tú?","Я живу в квартире. А ты?"],["A","Vivo en una casa. ¿Tienes un perro?","Я живу в доме. У тебя есть собака?"],["B","No, no tengo perro. Tengo un gato.","Нет, собаки у меня нет. У меня есть кот."],["A","¡Qué bien!","Здорово!"]]],
+["2. ¿A qué hora?",[
+["A","¿A qué hora desayunas por la mañana?","Во сколько ты завтракаешь утром?"],["B","Desayuno a las siete. ¿Y tú?","Я завтракаю в семь. А ты?"],["A","Desayuno a las ocho. ¿A qué hora comes?","Я завтракаю в восемь. Во сколько ты обедаешь?"],["B","Como a las dos. Por la noche cenamos a las ocho.","Я обедаю в два. Вечером мы ужинаем в восемь."],["A","¡Muy bien!","Очень хорошо!"]]],
+["3. ¿Qué comes?",[
+["A","¿Qué comes por la mañana?","Что ты ешь утром?"],["B","Como pan y queso. ¿Y tú?","Я ем хлеб и сыр. А ты?"],["A","Como fruta y pan. ¿Qué comes por la tarde?","Я ем фрукты и хлеб. Что ты ешь днём?"],["B","Como fruta y chocolate.","Я ем фрукты и шоколад."],["A","¡Qué rico!","Как вкусно!"]]],
+["4. ¿Hablas español?",[
+["A","¿Hablas español?","Ты говоришь по-испански?"],["B","Sí, hablo ruso y español. ¿Y tú?","Да, я говорю по-русски и по-испански. А ты?"],["A","Hablo inglés. ¿Qué estudias?","Я говорю по-английски. Что ты изучаешь?"],["B","Estudio español. ¿Bailas?","Я изучаю испанский. Ты танцуешь?"],["A","Sí, bailo y canto.","Да, я танцую и пою."]]]];
+(function(){const el=$("d4");let d=0,me="B",i=0;
+ function draw(){el.innerHTML="";const top=mk("div");DL.forEach((x,k)=>top.appendChild(mk("button",k===d?"next":"b",x[0],()=>{d=k;i=0;draw()})));top.appendChild(mk("button","b","🔁 Я — "+(me==="A"?"B":"A")+" (поменяться)",()=>{me=me==="A"?"B":"A";i=0;draw()}));el.appendChild(top);
+  el.appendChild(mk("p","hint","Ты — роль "+me));const L=DL[d][1];
+  for(let k=0;k<=i&&k<L.length;k++){const l=L[k],mine=l[0]===me,cur=k===i;const b=mk("div","bub"+(mine?" me":""));
+   if(mine&&cur){b.textContent="🗣 Скажи вслух: "+l[2];el.appendChild(b);const rv=mk("button","next","Показать ✅",()=>{b.textContent=l[1];b.appendChild(mk("small","",l[2]));say(l[1]);rv.remove();el.appendChild(mk("button","next","Я сказала! →",()=>{star();i++;draw()}))});el.appendChild(rv)}
+   else{b.textContent=l[1];b.appendChild(mk("small","",l[2]));el.appendChild(b);if(cur){say(l[1]);if(i<L.length-1)el.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}));else{i++;draw();return}}}}
+  if(i>=L.length)el.appendChild(mk("p","big","🎉 ¡Excelente! Поменяйтесь ролями!"))}
+ draw()})();(function(){const Q=[["¿A qué te dedicas?","Чем ты занимаешься?","Soy…","Soy ingeniera. Trabajo en una fábrica."],["¿Dónde trabajas?","Где ты работаешь?","Trabajo en…","Trabajo en una oficina."],["¿Dónde vives?","Где ты живёшь?","Vivo en…","Vivo en un piso."],["¿A qué hora desayunas?","Во сколько ты завтракаешь?","Desayuno a las…","Desayuno a las siete."],["¿Qué comes por la mañana?","Что ты ешь утром?","Por la mañana como…","Por la mañana como pan y queso."],["¿A qué hora comes?","Во сколько ты обедаешь?","Como a las…","Como a las dos."],["¿Qué comes por la tarde?","Что ты ешь днём?","Por la tarde como…","Por la tarde como fruta."],["¿A qué hora cenas?","Во сколько ты ужинаешь?","Ceno a las…","Ceno a las ocho."],["¿Tienes hermanos?","У тебя есть братья или сёстры?","Sí, tengo… / No tengo…","Sí, tengo una hermana."],["¿Hablas inglés?","Ты говоришь по-английски?","Sí, hablo… / No hablo…","Hablo ruso y español."],["¿Qué estudias?","Что ты изучаешь?","Estudio…","Estudio español."],["¿Bailas o cantas?","Ты танцуешь или поёшь?","Bailo / Canto…","Canto y bailo."]];
+const el=$("r4");let q=null;
+ function next(){q=Q[Math.floor(Math.random()*Q.length)];el.innerHTML="";el.appendChild(mk("p","q","🎲 "+q[0]));say(q[0]);el.appendChild(mk("p","hint","Ответь вслух полным предложением."));const fb=mk("div","fb");
+  el.appendChild(mk("button","b","💡 1: что это значит",()=>fb.textContent=q[1]));el.appendChild(mk("button","b","💡 2: начало ответа",()=>fb.textContent=q[2]));el.appendChild(mk("button","b","💡 3: пример",()=>{fb.textContent=q[3];say(q[3])}));el.appendChild(fb);
+  el.appendChild(mk("button","next","Я ответила! ⭐ Следующий",()=>{star();next()}))}
+ el.appendChild(mk("button","next","🎲 Крутить",next))})();(function(){const C=["Soy… / Trabajo en… (о себе)","Vivo en… (где живёшь)","Desayuno a las… (во сколько)","Como a las… (во сколько обедаешь)","Tengo … años (число словами!)","Hablo… / Estudio… (язык или учёба)"];
+ C.forEach(c=>{const l=document.createElement("label");l.style.display="block";l.innerHTML="<input type='checkbox' style='width:auto;margin-right:8px'>";l.appendChild(document.createTextNode(c));$("ck").appendChild(l)});
+ $("ck").onchange=()=>{const n=$("ck").querySelectorAll("input:checked").length;$("wf").textContent=n===6?"🎉 ¡Fantástico! Все 6 предложений готовы. Прочитай их вслух!":"Отмечено: "+n+" из 6"};
+ $("wsay").onclick=()=>{ON=true;$("snd").textContent="🔊 Звук включён";say($("w").value||"Hola")}})();
+function hs(){const m=/^#u(\d+)$/.exec(location.hash);if(m){const k=+m[1]-1;if(k>=0&&k<T.length)show(k)}}
+hs();addEventListener("hashchange",hs);
+</script>
+</body>
+</html>

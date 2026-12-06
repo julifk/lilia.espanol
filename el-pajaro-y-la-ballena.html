@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El pájaro y la ballena — испанский</title>
+<style>
+:root{--ink:#1f2a44;--bg:#f2f0fb;--card:#fff;--vio:#5b4bdb;--mint:#2ec4a6;--sun:#ffd166;--bad:#e5586e;--line:#d9d5f0;--soft:#ece9ff;--mut:#55608a;--ok:#d8f6ee;--no:#fde4e8}
+@media(prefers-color-scheme:dark){:root{--ink:#eef0fa;--bg:#14172b;--card:#1f2340;--line:#363c66;--soft:#2a2f58;--mut:#a9b1d8}}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0)}
+header{padding:22px 16px 4px;text-align:center}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:0;font-weight:900}
+header p{margin:4px 0;color:var(--mut)}
+.bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
+.bar select,.bar button{font:inherit;padding:5px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;max-width:200px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;cursor:pointer}
+nav button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+main{max-width:760px;margin:0 auto;padding:0 16px 150px}
+section{display:none;background:var(--card);border-radius:20px;padding:22px;border:2px solid var(--line)}
+section.on{display:block}
+h2{margin:0 0 6px;font-size:1.6rem}h3{margin:22px 0 8px;font-size:1.2rem;border-top:2px dashed var(--line);padding-top:14px}
+.hint{color:var(--mut);font-size:.95rem}
+.rule{background:var(--soft);border-radius:14px;padding:12px 16px;margin:12px 0}
+.tiles{display:flex;gap:6px;margin:8px 0}.tiles span{flex:1;text-align:center;font-size:1.6rem;border-radius:10px;padding:4px;background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.fc{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:var(--soft);cursor:pointer;font:inherit;color:inherit}
+.fc b{display:block;font-size:1.25rem}.fc span{display:block;color:var(--mut);font-size:.9rem;visibility:hidden}.fc.open span{visibility:visible}
+button.b,.next{font:inherit;font-weight:800;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;margin:6px 6px 0 0;background:var(--sun);color:#1f2a44}
+.next{background:var(--vio);color:#fff}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts button{font:inherit;font-weight:700;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 15px;cursor:pointer}
+.opts button.ok,.chip.ok{background:var(--ok);border-color:var(--mint);color:#1f2a44}.opts button.no{background:var(--no);border-color:var(--bad);color:#1f2a44}
+.fb{min-height:1.6em;font-weight:700;margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+input,textarea{font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;width:100%;background:var(--card);color:var(--ink)}
+.line{min-height:54px;padding:12px;background:var(--soft);border-radius:12px;font-weight:900;font-size:1.25rem;margin:8px 0}
+.chip{font:inherit;font-weight:700;border:2px solid var(--vio);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 13px;cursor:pointer;margin:4px 4px 4px 0}.chip:disabled{opacity:.3}
+.bub{margin:8px 0;padding:11px 15px;border-radius:16px;background:var(--soft);max-width:94%}.bub.me{background:var(--ok);color:#1f2a44;margin-left:auto}.bub small{display:block;color:var(--mut)}.bub.me small{color:#3b4a6b}
+.big{font-size:2rem;font-weight:900}.q{font-size:1.6rem;font-weight:900;margin:10px 0}
+#fix{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0));background:var(--card);border:2px solid var(--vio);border-radius:14px;padding:6px 10px;font-size:.82rem;z-index:9;max-width:250px;max-height:60vh;overflow:auto;box-shadow:0 4px 14px #0003}
+#fix table{margin:4px 0;font-size:.82rem}#fix td,#fix th{padding:2px 5px}#fix button{font:inherit;font-weight:800;background:none;border:0;color:var(--vio);cursor:pointer;padding:0}
+#fix.min table{display:none}
+@media(max-width:520px){body{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>El pájaro y la ballena</h1>
+  <p>Сначала слова, потом мультфильм, потом «верно или неверно».</p>
+  <div class="bar"><button id="snd">🔇 Звук выключен</button><select id="voice" aria-label="Голос"></select><span id="pts" class="big" style="font-size:1.3rem">⭐ 0</span></div>
+</header>
+<nav id="nav"></nav>
+<main>
+<section><h2>1. Palabras: слова из мультфильма</h2>
+ <div class="tiles"><span>🐦</span><span>🐋</span><span>🌙</span><span>🌊</span><span>⛵</span></div>
+ <p class="hint">Нажми на карточку, чтобы увидеть перевод. Нажми 🔊, чтобы услышать слово (звук включается вверху).</p>
+ <div class="grid" id="g1"></div></section>
+
+<section><h2>2. ¿Verdadero o falso?</h2>
+ <div class="tiles"><span>🐦</span><span>💙</span><span>🐋</span></div>
+ <p class="hint">Посмотри мультфильм. Верно или неверно? Если ошибёшься, я объясню по-русски.</p>
+ <div id="q2"></div></section>
+
+</main>
+<aside id="fix"><button id="fx">📋 Tabla ▾</button><div id="ft"></div></aside>
+
+<script>
+
+
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:…]/g,"").replace(/\s+/g," ").trim();
+const strip=s=>norm(s).replace(/^(yo|tu|el|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas) /,"");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=(t,c,x,f)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(f)e.onclick=f;return e};
+let pts=0;const star=()=>{pts++;$("pts").textContent="⭐ "+pts};
+/* sound: off by default */
+let ON=false,VO=null,VS=[];
+const sc=v=>(/natural/i.test(v.name)?50:0)+(/online/i.test(v.name)?10:0)+(/es-ES/i.test(v.lang)?5:0);
+function lv(){try{VS=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a));const s=$("voice");s.innerHTML="";VS.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;s.appendChild(o)});VO=VS[0]||null}catch(e){}}
+lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+$("voice").onchange=e=>{VO=VS.find(v=>v.name===e.target.value)||VO};
+$("snd").onclick=()=>{ON=!ON;$("snd").textContent=ON?"🔊 Звук включён":"🔇 Звук выключен";if(!ON)try{speechSynthesis.cancel()}catch(e){}};
+function say(t){if(!ON)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VO?VO.lang:"es-ES";if(VO)u.voice=VO;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+
+
+const T=["Palabras","¿V o F?"];
+const W=[["🐦 el pájaro","птица","el pájaro"],["🐋 la ballena","кит","la ballena"],["🌊 el océano","океан","el océano"],["la bahía","залив","la bahía"],["🌙 la luna","луна","la luna"],["🌊 las olas","волны","las olas"],["⛵ los barcos","корабли","los barcos"],["😊 la sonrisa","улыбка","la sonrisa"],["🪶 las plumas","перья","las plumas"],["☁️ el cielo","небо","el cielo"],["😂 el chiste","шутка","el chiste"],["🎶 la canción","песня","la canción"]];
+const VOC=[["amar","любить"],["nadar","плавать"],["cantar","петь"],["reír","смеяться"],["llorar","плакать"],["hablar de…","говорить о…"],["una vez hubo…","жил-был…"],["me gusta","мне нравится"],["me encanta","мне очень нравится"],["hacer reír","рассмешить"],["enamorarse","влюбиться"]];
+T.forEach((t,i)=>$("nav").appendChild(mk("button","",t,()=>show(i))));
+function show(i){document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));document.querySelectorAll("nav button").forEach((b,k)=>b.classList.toggle("on",k===i));scrollTo(0,0)}
+show(0);
+$("ft").innerHTML="<table><tr><th colspan='2'>Слова</th></tr>"+W.map(v=>"<tr><td>"+v[0]+"</td><td><small>"+v[1]+"</small></td></tr>").join("")+"</table>";
+$("fx").onclick=()=>{const f=$("fix");f.classList.toggle("min");$("fx").textContent=f.classList.contains("min")?"📋 Tabla ▸":"📋 Tabla ▾"};
+function cards(id,list){list.forEach(p=>{const d=mk("div","fc");d.tabIndex=0;d.innerHTML="<b></b><span></span>";d.firstChild.textContent=p[0];d.lastChild.textContent=p[1];
+ d.appendChild(mk("button","b","🔊",e=>{e.stopPropagation();say(p[2]||p[0])}));d.onclick=()=>d.classList.toggle("open");d.onkeydown=e=>{if(e.key==="Enter"){d.classList.toggle("open")}};$(id).appendChild(d)})}function typeEx(el,items){let i=0,ok=0;items=sh(items);
+ function draw(){if(i>=items.length){el.innerHTML="";el.appendChild(mk("p","big","🎉 ¡Muy bien! "+ok+" из "+items.length+" без подсказки"));el.appendChild(mk("button","next","Ещё раз",()=>{i=0;ok=0;items=sh(items);draw()}));return}
+  const it=items[i];let lvl=0,err=0;el.innerHTML="";
+  el.appendChild(mk("p","q",it.ru));const inp=document.createElement("input");inp.autocomplete="off";el.appendChild(inp);
+  const fb=mk("div","fb");el.appendChild(fb);const act=mk("div");el.appendChild(act);
+  const done=()=>{act.innerHTML="";act.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}))};
+  act.appendChild(mk("button","next","Проверить",()=>{const v=strip(inp.value);if(!v)return;
+   if(it.es.some(a=>strip(a)===v)){star();if(!err&&!lvl)ok++;fb.textContent="¡Muy bien! 👏 "+it.es[0];say(it.es[0]);
+    if(inp.value.trim().toLowerCase().replace(/[¿?¡!.,]/g,"").replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas) /,"")!==it.es[0].toLowerCase().replace(/[.,]/g,"")&&/[áéíóú]/.test(it.es[0]))fb.textContent+="  (не забудь знак ударения ´)";done()}
+   else{err++;fb.textContent="Почти! "+it.h+" Попробуй ещё раз."}}));
+  act.appendChild(mk("button","b","💡 Подсказка",()=>{lvl++;fb.textContent=lvl===1?"💡 "+it.h:lvl===2?"💡 Начало: "+it.es[0].slice(0,4)+"…":"Ответ: "+it.es[0];if(lvl>=3){say(it.es[0]);done()}}));
+  act.appendChild(mk("button","b","Показать ответ",()=>{fb.textContent="Ответ: "+it.es[0];say(it.es[0]);lvl=3;done()}));
+  inp.onkeydown=e=>{if(e.key==="Enter")act.firstChild.click()};inp.focus()}
+ draw()}function quiz(el,qs){let i=0,sc=0;qs=sh(qs);
+ function draw(){if(i>=qs.length){el.innerHTML="";el.appendChild(mk("p","big","🎉 "+sc+" из "+qs.length));el.appendChild(mk("button","next","Ещё раз",()=>{i=0;sc=0;qs=sh(qs);draw()}));return}
+  const q0=qs[i],ans=q0.o[q0.a],oo=sh(q0.o),q={q:q0.q,o:oo,a:oo.indexOf(ans),e:q0.e};el.innerHTML="";el.appendChild(mk("p","q",q.q));const o=mk("div","opts"),fb=mk("div","fb");el.appendChild(o);el.appendChild(fb);
+  q.o.forEach((t,k)=>o.appendChild(mk("button","",t,()=>{const all=o.querySelectorAll("button");all.forEach(x=>x.disabled=true);
+   if(k===q.a){all[k].className="ok";sc++;star();fb.textContent="¡Muy bien! 👏"}else{all[k].className="no";all[q.a].className="ok";fb.textContent="Почти! "+q.e}
+   say(q.q.replace("___",q.o[q.a]));el.appendChild(mk("button","next","Дальше →",()=>{i++;draw()}))})))}
+ draw()}cards("g1",W);
+quiz($("q2"),[{q:"El pájaro ama a la ballena.",o:["Verdadero","Falso"],a:0,e:"Да: птица любит кита (amar — любить)."},{q:"La ballena no ama al pájaro.",o:["Verdadero","Falso"],a:1,e:"Неверно: кит тоже любит птицу."},{q:"El pájaro y la ballena se encuentran en la bahía.",o:["Verdadero","Falso"],a:0,e:"Да: они встречаются в заливе (la bahía), летом."},{q:"Hablan de la luna y de los barcos.",o:["Verdadero","Falso"],a:0,e:"Да: они говорят о луне, волнах и кораблях."},{q:"La ballena cuenta chistes y el pájaro canta.",o:["Verdadero","Falso"],a:1,e:"Наоборот: шутит птица, а поёт кит."},{q:"La ballena tiene una familia en el océano.",o:["Verdadero","Falso"],a:0,e:"Да: кит приглашает птицу познакомиться с семьёй в океане."}]);
+function hs(){const m=/^#u(\d+)$/.exec(location.hash);if(m){const k=+m[1]-1;if(k>=0&&k<T.length)show(k)}}
+hs();addEventListener("hashchange",hs);
+</script>
+</body>
+</html>
